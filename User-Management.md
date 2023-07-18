@@ -29,27 +29,115 @@
 ## Data Flow / Sequence Diagram for User Management
 
 ```plain text
-User Registration
--> Android App: Display registration form
--> User: Prompt for registration details
-<- User: Provide registration details
--> Android App: Send HTTP POST request to /register with user details
-<- Firebase Authentication API: Respond with HTTP 201 Created or HTTP 400 Bad Request
+           +---------------------+
+           |    User Registration |
+           +---------------------+
+                      |
+                      v
++---------------------+------------------+
+|     Android App     |     User         |
++---------------------+------------------+
+           |                      |
+           v                      |
+ Display registration form       |
+           |                      |
+           v                      |
+   Prompt for registration       |
+         details                 |
+           |                      |
+           v                      |
+Send HTTP POST request to        |
+    /register with user          |
+            details               |
+           |                      |
+           v                      |
+   <- User: Provide registration  |
+         details                 |
+           |                      |
+           v                      |
+Firebase Authentication API      |
+  Respond with HTTP 201 Created  |
+     or HTTP 400 Bad Request      |
+           |                      |
+           v                      |
+                                  
+                                  
+           +---------------------+
+           |     User Login      |
+           +---------------------+
+                      |
+                      v
++---------------------+------------------+
+|     Android App     |     User         |
++---------------------+------------------+
+           |                      |
+           v                      |
+   Display login screen          |
+           |                      |
+           v                      |
+  Prompt for login credentials   |
+           |                      |
+           v                      |
+Send HTTP POST request to        |
+    /login with user credentials |
+           |                      |
+           v                      |
+   <- User: Provide login         |
+        credentials               |
+           |                      |
+           v                      |
+Firebase Authentication API      |
+  Respond with HTTP 200 OK       |
+  and authentication token       |
+   or HTTP 401 Unauthorized      |
+           |                      |
+           v                      |
+                                  
+                                  
+           +---------------------+
+           | Access User Profile |
+           +---------------------+
+                      |
+                      v
++---------------------+------------------+
+|     Android App     |     User         |
++---------------------+------------------+
+           |                      |
+           v                      |
+Send HTTP GET request to         |
+   /user/profile with            |
+    authentication token         |
+           |                      |
+           v                      |
+   <- Firebase Authentication API |
+        Respond with HTTP 200 OK  |
+       and user profile details   |
+           |                      |
+           v                      |
+                                  
+                                  
+           +---------------------+
+           |     User Logout     |
+           +---------------------+
+                      |
+                      v
++---------------------+------------------+
+|     Android App     |     User         |
++---------------------+------------------+
+           |                      |
+           v                      |
+Send HTTP POST request to        |
+   /logout with authentication   |
+            token                 |
+           |                      |
+           v                      |
+   <- Firebase Authentication API |
+    Respond with HTTP 200 OK      |
+    and logout success message    |
+           |                      |
+           v                      |
 
-User Login
--> Android App: Display login screen
--> User: Prompt for login credentials
-<- User: Provide login credentials
--> Android App: Send HTTP POST request to /login with user credentials
-<- Firebase Authentication API: Respond with HTTP 200 OK and authentication token or HTTP 401 Unauthorized
 
-Access User Profile
--> Android App: Send HTTP GET request to /user/profile with authentication token
-<- Firebase Authentication API: Respond with HTTP 200 OK and user profile details
-
-User Logout
--> Android App: Send HTTP POST request to /logout with authentication token
-<- Firebase Authentication API: Respond with HTTP 200 OK and logout success message
 ```
 
 
